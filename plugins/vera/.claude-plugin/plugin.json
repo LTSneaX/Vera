@@ -1,6 +1,6 @@
 {
   "name": "vera",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only application-security review agent. Reviews code and configuration against OWASP Top 10, OWASP ASVS, and the CWE Top 25, and reports severity-rated findings with remediation. Ships four skills: security-review, audit, dependency-auditor, and env-secrets-manager.",
   "author": {
     "name": "LTSneaX"

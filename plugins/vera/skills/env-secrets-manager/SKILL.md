@@ -38,7 +38,8 @@ for two complementary signals:
 - Cloud keys — AWS access key IDs (`AKIA`/`ASIA` + 16 chars) and secret keys,
   GCP service-account JSON, Azure connection strings.
 - Provider tokens — GitHub (`ghp_`, `gho_`, `ghs_`, `github_pat_`), Slack (`xox[baprs]-`),
-  Stripe (`sk_live_`, `rk_live_`), Twilio, SendGrid (`SG.`), OpenAI-style (`sk-`),
+  Stripe (`sk_live_<KEY>` / `rk_live_<KEY>` live-key prefixes), Twilio,
+  SendGrid (`SG.` prefix), OpenAI-style (`sk-<KEY>` prefix),
   npm, PyPI tokens.
 - Generic — `-----BEGIN (RSA|EC|OPENSSH|PGP) PRIVATE KEY-----`, JWTs, high-value
   assignments like `password=`, `secret=`, `api_key=`, `token=`, `client_secret=`.

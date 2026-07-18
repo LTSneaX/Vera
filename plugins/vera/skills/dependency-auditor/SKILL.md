@@ -55,6 +55,22 @@ resolved versions:
 Record ecosystem, package name, and exact resolved version. Distinguish direct from
 transitive dependencies where the lockfile allows.
 
+**Resolve exact-pinned transitives even without a lockfile.** Absence of a lockfile
+only blocks resolution of caret/tilde/range-versioned dependencies (`^1.2.0`,
+`~1.2`, `>=1.0 <2.0`) whose concrete version is non-deterministic without a resolver.
+It does NOT block dependencies that are hard-pinned to an exact version. When a
+manifest, or a dependency's own metadata, pins a transitive dependency to an exact
+version (npm exact pins — e.g. `discord.js` pins `ws` and `undici` to exact
+versions), that pin is deterministic: resolve it from registry metadata
+(`npm view <pkg> dependencies`, `npm view <pkg>@<version> dependencies`, or the raw
+registry JSON; equivalent registry endpoints for PyPI/crates.io/etc.) and scan the
+resolved package+version against OSV/GHSA/NVD like any other dependency. Walk this
+recursively: each exact-pinned child may itself hard-pin grandchildren — keep
+resolving until you hit only range-versioned edges. Treat the **full resolvable
+tree** (direct + every deterministically-pinned transitive) as in-scope. A missing
+lockfile is an audit GAP to disclose, never a license to downgrade to a
+direct-dependencies-only inventory.
+
 ### 2. Query vulnerabilities (live)
 For each package+version, query OSV.dev (its API accepts an ecosystem + name +
 version and returns matching advisories). Then cross-reference:
@@ -83,17 +99,44 @@ reachable? is there a fix available?). Recommend the concrete action: upgrade to
 fixed version, replace the package, apply a documented mitigation, or accept with a
 noted rationale.
 
+### 5. Triage by code-path reachability
+CVSS alone does not decide what matters most here. After collecting findings, rank
+them by whether the vulnerable code path is actually reached by how the project uses
+the package:
+- **Reachable / always-loaded** — the CVE sits on a code path the project exercises
+  in normal operation (e.g. the HTTP client a library uses for every request, or the
+  gateway websocket a bot library keeps open). These outrank everything else.
+- **Conditionally reachable** — reached only under a feature, flag, or optional
+  transport the project may or may not use. Rank below always-loaded issues.
+- **Dormant / not reachable** — the CVE affects a transport, subcommand, or code path
+  the project never invokes (e.g. an advisory that only applies to a mode the
+  deployment does not use). Report it, but do not let it lead the summary.
+Judge reachability from actual usage: which entry points, transports, and APIs of the
+dependency the code calls. When reachability cannot be determined from static reading,
+say so and rank on the realistic worst case rather than assuming dormancy.
+
+**The headline drives off reachability, not raw count or CVSS.** The Summary must
+foreground the most reachable material findings (e.g. a reachable HIGH-rated
+`undici`/`ws` CVE on a live request/socket path), never a higher-CVSS advisory that
+is inert because the affected path is never loaded.
+
 ## Output
 
-A table, plus notes:
+Lead with a **Summary** that headlines the most reachable material findings (per
+step 5), then the table:
 
-| Package | Version | Advisory (CVE/GHSA) | CVSS | SPDX License | Action |
-|---|---|---|---|---|---|
-| example-lib | 1.2.3 | CVE-2025-xxxxx / GHSA-xxxx | 9.8 (Critical) | MIT | Upgrade to 1.2.5 |
+| Package | Version | Advisory (CVE/GHSA) | CVSS | Reachability | SPDX License | Action |
+|---|---|---|---|---|---|---|
+| example-lib | 1.2.3 | CVE-2025-xxxxx / GHSA-xxxx | 9.8 (Critical) | Reachable | MIT | Upgrade to 1.2.5 |
 
+Order the table so reachable findings sit above dormant ones of equal or higher CVSS.
 Follow with:
 - **License summary** — counts by class; any copyleft/unknown flagged for review.
 - **Residual / Unverified** — packages OSV had no data for (absence of a record is
-  not proof of safety), version ranges that could not be pinned, transitive depth not
-  fully resolved, and whether the live lookup ran or was skipped (offline). State
-  clearly what was and was not checked.
+  not proof of safety), and whether the live lookup ran or was skipped (offline).
+  "Transitive depth not fully resolved" is acceptable to list here ONLY for genuinely
+  unresolvable edges — caret/tilde/range-versioned deps with no lockfile and no
+  deterministic pin. Exact-pinned transitives are always resolvable from registry
+  metadata (step 1) and must be scanned, not parked in Residual; if any were skipped,
+  that is a gap to fix, not an acceptable unknown. State clearly what was and was not
+  checked, and note any finding whose reachability could not be determined statically.
