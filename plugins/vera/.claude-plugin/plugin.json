@@ -1,0 +1,24 @@
+{
+  "name": "vera",
+  "version": "0.1.0",
+  "description": "Read-only application-security review agent. Reviews code and configuration against OWASP Top 10, OWASP ASVS, and the CWE Top 25, and reports severity-rated findings with remediation. Ships four skills: security-review, audit, dependency-auditor, and env-secrets-manager.",
+  "author": {
+    "name": "LTSneaX"
+  },
+  "homepage": "https://github.com/LTSneaX/Vera",
+  "repository": "https://github.com/LTSneaX/Vera",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "security-review",
+    "appsec",
+    "owasp",
+    "cwe",
+    "asvs",
+    "dependency-audit",
+    "cve",
+    "secrets-scanning",
+    "code-review",
+    "static-analysis"
+  ]
+}

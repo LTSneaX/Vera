@@ -1,0 +1,14 @@
+{
+  "name": "vera-security",
+  "owner": {
+    "name": "LTSneaX",
+    "email": "185826791+LTSneaX@users.noreply.github.com"
+  },
+  "plugins": [
+    {
+      "name": "vera",
+      "source": "./plugins/vera",
+      "description": "Read-only security review agent with four skills (security-review, audit, dependency-auditor, env-secrets-manager) anchored to OWASP, CWE, ASVS, NIST, and CIS."
+    }
+  ]
+}
