@@ -14,7 +14,7 @@ Vera reviews your code and configuration the way a careful appsec engineer does 
 **Primary — plugin via the marketplace** (recommended). In Claude Code:
 
 ```
-/plugin marketplace add LTSneaX/Vera
+/plugin marketplace add https://github.com/LTSneaX/Vera.git
 /plugin install vera@vera-security
 ```
 
