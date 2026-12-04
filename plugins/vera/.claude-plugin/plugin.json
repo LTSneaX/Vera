@@ -1,7 +1,7 @@
 {
   "name": "vera",
-  "version": "0.1.1",
-  "description": "Read-only application-security review agent. Reviews code and configuration against OWASP Top 10, OWASP ASVS, and the CWE Top 25, and reports severity-rated findings with remediation. Ships four skills: security-review, audit, dependency-auditor, and env-secrets-manager.",
+  "version": "0.2.0",
+  "description": "Read-only security reviewer and gate. Reviews code, configuration and AI-agent setups against OWASP Top 10, OWASP Top 10 for LLM Applications, ASVS, and the CWE Top 25, and returns severity-rated findings with an ALLOW / ALLOW WITH CONDITIONS / BLOCK sign-off. Ships five skills: security-review, audit, dependency-auditor, env-secrets-manager, and agent-security-review.",
   "author": {
     "name": "LTSneaX"
   },
@@ -19,6 +19,10 @@
     "cve",
     "secrets-scanning",
     "code-review",
-    "static-analysis"
+    "static-analysis",
+    "prompt-injection",
+    "llm-security",
+    "mcp",
+    "agent-security"
   ]
 }
