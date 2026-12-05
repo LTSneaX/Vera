@@ -9,7 +9,7 @@ description: >-
   adding an agent, an MCP server, a skill or plugin, or before publishing an
   agent setup. Read-only, no live probing. Produces severity-rated findings
   with file:line evidence and a pinned-version record.
-allowed-tools: Read, Grep, Glob, Bash(git log *), Bash(git show *)
+allowed-tools: Read, Grep, Glob
 ---
 
 # Agent Security Review
@@ -23,9 +23,12 @@ do, and what third-party code it loads. Read-only: read configs, prompts, code a
 manifests, and report. Do not run the agent, do not send probe prompts, do not
 start or call MCP servers, and do not execute anything from the artifact under
 review. Read version information from manifests, lockfiles or git (`git log`,
-`git show`); never execute the artifact to get its version. Only `git log` and
-`git show` are pre-approved; any other `Bash` command asks the user first and must
-be read-only.
+`git show`); never execute the artifact to get its version. No `Bash` command is
+pre-approved; each asks the user first and must be read-only. Run history commands
+with `--no-textconv --no-ext-diff`, and never with `--output`. In an untrusted
+checkout or extracted archive, first read `.git/config` for `textconv`, `external`,
+`pager` and `fsmonitor` entries and report any as a finding before running git there.
+History scans print secret values into the session; redact them in the report.
 
 ## Standards Anchors
 

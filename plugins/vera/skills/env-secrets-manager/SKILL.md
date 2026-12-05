@@ -8,7 +8,7 @@ description: >-
   Detects secrets with regex + entropy heuristics (the public gitleaks/trufflehog
   methodology, no proprietary rule sets), and recommends rotation, vaulting, and
   least-privilege. Produces findings of location, type, confidence, and remediation.
-allowed-tools: Read, Grep, Glob, Bash(git log *), Bash(git show *)
+allowed-tools: Read, Grep, Glob
 ---
 
 # Env & Secrets Manager
@@ -69,9 +69,13 @@ transmitted to its provider.
 
 ### 2. Scan git history
 A secret removed from `HEAD` still lives in history. Using read-only `git` commands
-(`git log -p` and `git show` are pre-approved; any other command, such as
-`git rev-list`, asks the user first; never history-rewriting commands),
-scan past commits and diffs for the same patterns. Any secret ever committed must be
+(no `Bash` command is pre-approved; each asks the user first; never
+history-rewriting commands), scan past commits and diffs for the same patterns.
+Run history commands with `--no-textconv --no-ext-diff`, and never with `--output`.
+In an untrusted checkout or extracted archive, first read `.git/config` for
+`textconv`, `external`, `pager` and `fsmonitor` entries and report any as a finding
+before running git there. History scans print secret values into the session; redact
+them in the report as §Handling detected secrets says. Any secret ever committed must be
 treated as compromised and rotated, regardless of later removal.
 
 ### 3. Check configuration hygiene (12-Factor III)

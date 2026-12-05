@@ -34,8 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 - Skills no longer pre-approve bare `Bash`. `audit` and `dependency-auditor` drop it from
-  `allowed-tools`; `env-secrets-manager` and `agent-security-review` pre-approve only
-  `Bash(git log *)` and `Bash(git show *)`. Other shell commands ask first.
+  `allowed-tools`. No skill pre-approves `Bash`. Other shell commands ask first.
 - Version information is read from manifests, lockfiles or git; the reviewed artifact is
   never executed to get a version.
 - `docker inspect` is used only with `--format` and specific fields; `Config.Env` is

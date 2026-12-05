@@ -86,11 +86,13 @@ version and returns matching advisories). Then cross-reference:
 - Retrieve **CVSS** vectors/scores (prefer CVSS v3.1/v4.0) from NVD or the advisory.
 - Note the **affected version range** and the **fixed version**, so remediation is
   actionable (upgrade target), not just "vulnerable."
-Native tooling, when present and read-only, can assist discovery (e.g. `npm audit`,
-`pip-audit`, `osv-scanner`, `govulncheck`). `Bash` is not pre-approved for this
-skill, so each such command asks the user first; do not assume it runs silently.
-Treat their output as input to be
-verified against the databases above, and never let them modify the lockfile.
+Native tooling, when present and run in a non-installing mode, can assist discovery
+(e.g. `npm audit`, `pip-audit`, `osv-scanner`, `govulncheck`). `pip-audit` only with
+`--disable-pip` on hashed requirements or with `--no-deps`; prefer `osv-scanner`
+against lockfiles; never run an install or a resolver that builds packages. `Bash` is
+not pre-approved for this skill, so each such command asks the user first; do not
+assume it runs silently. Treat their output as input to be verified against the
+databases above, and never let them modify the lockfile.
 
 ### 3. Check licenses
 Read declared licenses from manifest metadata and map each to its **SPDX
