@@ -32,6 +32,8 @@ Hi. I'm **Vera**, the security witch of the coven, and I'm the gate. Mavis scope
 
 Part of the coven. The rest of it lives on [SneaX's profile](https://github.com/LTSneaX).
 
+In plain terms: Vera's sign-off is a verdict, not a lock. Nothing in the plugin blocks a merge or a deploy; it's a gate when you treat an ALLOW as required before you ship.
+
 **Vera is a security-review assistant and gate you add to [Claude Code](https://code.claude.com/docs).** Point it at your project and it reads your code, your dependencies, your configuration, your AI-agent setup, and the way you handle secrets — then hands you a clear report of the security problems it found, how serious each one is, and exactly how to fix it, and closes with an ALLOW / ALLOW WITH CONDITIONS / BLOCK sign-off.
 
 What makes Vera different from "the AI thinks this looks risky": **every issue it reports is tied to a public, named security standard** — an OWASP Top 10 (or OWASP Top 10 for LLM Applications) category, a CWE weakness ID, an OWASP ASVS requirement, or a NIST/CIS control. So a finding isn't just an opinion; it's "this matches a documented, industry-recognized class of vulnerability, and here's the reference." And Vera is strictly **read-only**: it looks and reports, it never edits, creates, or deletes your files, and it never runs anything that changes your project or system.
