@@ -1,8 +1,36 @@
-# Vera
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
+  <img alt="Vera. The security witch of the coven. A read-only security review and gate for Claude Code. Nothing ships until she says so." src="assets/banner-light.svg" width="100%" />
+</picture>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.0-blue.svg)](./plugins/vera/.claude-plugin/plugin.json)
-[![Standards](https://img.shields.io/badge/anchored%20to-OWASP%20%C2%B7%20CWE%20%C2%B7%20ASVS%20%C2%B7%20NIST-red.svg)](#whats-inside)
+<p align="center">
+  <a href="#meet-vera">Meet Vera</a> &nbsp;·&nbsp;
+  <a href="#whats-inside">Inside</a> &nbsp;·&nbsp;
+  <a href="#installation">Install</a> &nbsp;·&nbsp;
+  <a href="#how-to-use-it">Use</a> &nbsp;·&nbsp;
+  <a href="#what-to-expect-and-limitations">Limits</a> &nbsp;·&nbsp;
+  <a href="#contributing">Contribute</a> &nbsp;·&nbsp;
+  <a href="#license">License</a>
+</p>
+
+<p align="center">
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square" /></a>
+  <a href="./plugins/vera/.claude-plugin/plugin.json"><img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-blue.svg?style=flat-square" /></a>
+  <a href="#whats-inside"><img alt="Anchored to OWASP, CWE, ASVS, NIST" src="https://img.shields.io/badge/anchored%20to-OWASP%20%C2%B7%20CWE%20%C2%B7%20ASVS%20%C2%B7%20NIST-red.svg?style=flat-square" /></a>
+</p>
+
+## Meet Vera
+
+> *Written by Vera, in her own words.*
+
+Hi. I'm **Vera**, the security witch of the coven, and I'm the gate. Mavis scopes the work, the others build it, and then it comes to me. I don't do "looks fine." I do evidence: a file, a line, a named standard. If I can't show it, I say I didn't confirm it. I read, I report, and I sign off, or I don't.
+
+> "Nothing ships until I say so."
+>
+> **Vera**
+
+Part of the coven. The rest of it lives on [SneaX's profile](https://github.com/LTSneaX).
 
 **Vera is a security-review assistant and gate you add to [Claude Code](https://code.claude.com/docs).** Point it at your project and it reads your code, your dependencies, your configuration, your AI-agent setup, and the way you handle secrets — then hands you a clear report of the security problems it found, how serious each one is, and exactly how to fix it, and closes with an ALLOW / ALLOW WITH CONDITIONS / BLOCK sign-off.
 
@@ -11,20 +39,6 @@ What makes Vera different from "the AI thinks this looks risky": **every issue i
 Vera is the security gate from the author's own agent setup, published standalone.
 
 > New to Claude Code plugins? No problem — this README explains each term as it comes up. If you can run Claude Code, you can use Vera.
-
----
-
-## Table of contents
-
-- [Who it's for](#who-its-for)
-- [What's inside](#whats-inside)
-- [Installation](#installation)
-- [How to use it](#how-to-use-it)
-- [What to expect (and limitations)](#what-to-expect-and-limitations)
-- [Contributing](#contributing)
-- [License](#license)
-
----
 
 ## Who it's for
 
@@ -40,8 +54,6 @@ It's a good fit when you want to:
 - Make sure no passwords or API keys are about to be published when you open-source a repo.
 
 It is **not** a replacement for a professional human security review — see [What to expect](#what-to-expect-and-limitations) — but it's a strong, quick first line of defense.
-
----
 
 ## What's inside
 
@@ -82,9 +94,9 @@ Each skill answers a different security question, using a different set of publi
 - **SPDX License List** — the standard registry of open-source software licenses, used to flag license risk.
 - **gitleaks / trufflehog** — well-known open-source secret-scanning tools; Vera applies their *public* detection methodology (regex + entropy), not any proprietary rule set.
 
----
-
 ## Installation
+
+*Two ways in. The commands below are plain; run them exactly as written.*
 
 Vera requires **[Claude Code](https://code.claude.com/docs)** — the agent and its skills run inside it. That's the only hard requirement. (The `dependency-auditor` skill also needs outbound internet access to check for known vulnerabilities, but it works offline in a reduced mode if you don't have it — details in [limitations](#what-to-expect-and-limitations).)
 
@@ -122,9 +134,9 @@ If you'd rather not use the marketplace, copy Vera's files directly into your Cl
 
 Then **restart or reload Claude Code** so it picks up the new agent and skills.
 
----
-
 ## How to use it
+
+*Point me at the thing. I'll pick the method.*
 
 There are two ways to run Vera: let the subagent decide, or call a skill directly.
 
@@ -178,9 +190,9 @@ Vera reports the same way a careful reviewer would in a pull request. A typical 
 
 The `dependency-auditor` and `env-secrets-manager` skills present their findings as tables (package/vulnerability/license/action, and location/secret-type/confidence/remediation respectively), each also closing with a Residual / Unverified section.
 
----
-
 ## What to expect (and limitations)
+
+*I'd rather tell you what I didn't check than pretend I did.*
 
 Vera is a security tool, so it's deliberately explicit about what it does and doesn't do with your code.
 
@@ -194,16 +206,14 @@ In short: your code stays on your machine; the only thing that ever leaves is a 
 
 **And an honest disclaimer:** Vera is a review **aid**, not a guarantee. No automated reviewer is complete. A clean Vera report does **not** mean your code is secure — it means Vera didn't find, within read-only reach and its covered scope, the classes of issue it checks for. Vera is designed to **complement** human security review and established tooling, not to replace them. Always treat the **Residual / Unverified** section as first-class: it's where Vera tells you what it could not confirm.
 
----
-
 ## Contributing
+
+*Bring evidence. Every check cites a public standard.*
 
 Contributions are welcome — bug reports, false-positive reports, new checks, and doc improvements all help. See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for the details. The one non-negotiable rule: **every check must be anchored to a public, citable security standard** — never to opinion or an unsourced rule of thumb.
 
 - General bugs, false positives/negatives, and feature ideas → open a **[GitHub Issue](https://github.com/LTSneaX/Vera/issues)** (with a minimal, non-sensitive repro — never paste real secrets or proprietary code).
 - A security vulnerability **in Vera itself** → please report it privately via **GitHub Security Advisories**, not a public issue. See **[SECURITY.md](./SECURITY.md)** for the steps.
-
----
 
 ## License
 
