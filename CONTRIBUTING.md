@@ -6,7 +6,7 @@ Thanks for your interest in improving Vera. Whether you're reporting a false pos
 
 Vera's entire value is that **every finding is traceable to a public, citable security standard** — never to opinion or an unsourced rule of thumb. This applies to every contribution:
 
-- **All skill content must be anchored** to a public standard: an OWASP Top 10 category, a CWE ID, an OWASP ASVS requirement, a NIST SP 800-115 / 800-53 reference, a CIS Benchmark item, an OWASP WSTG test, or a public advisory source (OSV.dev, GHSA, NVD, SPDX).
+- **All skill content must be anchored** to a public standard: an OWASP Top 10 category, an OWASP Top 10 for LLM Applications risk, an MCP specification security requirement, a CWE ID, an OWASP ASVS requirement, a NIST SP 800-115 / 800-53 reference, a CIS Benchmark item, an OWASP WSTG test, or a public advisory source (OSV.dev, GHSA, NVD, SPDX).
 - **No proprietary, vendor-locked, or unsourced rule sets.** If a check can't be tied to a publicly documented, citable source, it doesn't belong in a skill. Detection patterns must be common-knowledge formats (as in the public gitleaks/trufflehog methodology), not licensed rule packs.
 - If you can't anchor a check, propose it as an **observation**, not a finding — and say so.
 

@@ -1,5 +1,6 @@
 {
   "name": "vera-security",
+  "description": "Vera: a read-only security review agent and gate for Claude Code, anchored to public standards (OWASP, CWE, ASVS, NIST, CIS).",
   "owner": {
     "name": "LTSneaX",
     "email": "185826791+LTSneaX@users.noreply.github.com"
@@ -8,7 +9,7 @@
     {
       "name": "vera",
       "source": "./plugins/vera",
-      "description": "Read-only security review agent with four skills (security-review, audit, dependency-auditor, env-secrets-manager) anchored to OWASP, CWE, ASVS, NIST, and CIS."
+      "description": "Read-only security reviewer and gate with five skills (security-review, audit, dependency-auditor, env-secrets-manager, agent-security-review) anchored to OWASP, OWASP LLM Top 10, CWE, ASVS, NIST, and CIS. Returns an ALLOW / ALLOW WITH CONDITIONS / BLOCK sign-off."
     }
   ]
 }

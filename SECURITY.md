@@ -1,6 +1,6 @@
 # Security Policy
 
-This policy covers vulnerabilities **in Vera itself** — the agent definition and the four skills. If you're using Vera to review your *own* project, that output stays between you and your code; this document is about weaknesses in Vera's shipped files.
+This policy covers vulnerabilities **in Vera itself** — the agent definition and the five skills. If you're using Vera to review your *own* project, that output stays between you and your code; this document is about weaknesses in Vera's shipped files.
 
 ## Reporting a vulnerability
 
@@ -31,6 +31,8 @@ Please give the maintainers a reasonable window to investigate and remediate bef
 - **Data exfiltration** beyond the single documented, transparent path (the `dependency-auditor` sending only package coordinates to OSV.dev / GHSA / NVD), or any path that would transmit source code or secrets.
 - A skill instruction that could cause **live secret verification** (transmitting a secret value) without it being explicit and opt-in.
 - Prompt-injection or instruction-handling weaknesses that subvert Vera's prime directives (read-only, no exfiltration, anchor-to-standard, no unverified assertions).
+- The agent following **injected instructions from reviewed content** (code, comments, READMEs, config, package metadata, advisory text, tool output).
+- A **verdict forged or overridden by in-repo text**, for example content that makes Vera report a clean result or an ALLOW sign-off it did not earn.
 
 **Out of scope**:
 
