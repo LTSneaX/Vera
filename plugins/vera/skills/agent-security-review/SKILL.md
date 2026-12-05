@@ -9,7 +9,7 @@ description: >-
   adding an agent, an MCP server, a skill or plugin, or before publishing an
   agent setup. Read-only, no live probing. Produces severity-rated findings
   with file:line evidence and a pinned-version record.
-allowed-tools: Read, Grep, Glob, Bash
+allowed-tools: Read, Grep, Glob, Bash(git log *), Bash(git show *)
 ---
 
 # Agent Security Review
@@ -22,8 +22,10 @@ A static review of how an agent system handles untrusted text, what its tools ca
 do, and what third-party code it loads. Read-only: read configs, prompts, code and
 manifests, and report. Do not run the agent, do not send probe prompts, do not
 start or call MCP servers, and do not execute anything from the artifact under
-review. Bash is for read-only inspection (`git log`, listing files, printing
-versions).
+review. Read version information from manifests, lockfiles or git (`git log`,
+`git show`); never execute the artifact to get its version. Only `git log` and
+`git show` are pre-approved; any other `Bash` command asks the user first and must
+be read-only.
 
 ## Standards Anchors
 

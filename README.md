@@ -8,6 +8,8 @@
 
 What makes Vera different from "the AI thinks this looks risky": **every issue it reports is tied to a public, named security standard** — an OWASP Top 10 (or OWASP Top 10 for LLM Applications) category, a CWE weakness ID, an OWASP ASVS requirement, or a NIST/CIS control. So a finding isn't just an opinion; it's "this matches a documented, industry-recognized class of vulnerability, and here's the reference." And Vera is strictly **read-only**: it looks and reports, it never edits, creates, or deletes your files, and it never runs anything that changes your project or system.
 
+Vera is the security gate from the author's own agent setup, published standalone.
+
 > New to Claude Code plugins? No problem — this README explains each term as it comes up. If you can run Claude Code, you can use Vera.
 
 ---
@@ -187,8 +189,6 @@ Vera is a security tool, so it's deliberately explicit about what it does and do
 - **It never exfiltrates your data.** Vera does not send your source code, environment variables, secrets, or project data anywhere.
 - **Exactly one outbound network path, and it's narrow.** Only the `dependency-auditor` skill reaches the internet, and only to look up known vulnerabilities in public databases (OSV.dev, the GitHub Advisory DB, and NVD/CVE). **The only thing that leaves your machine is package coordinates — the ecosystem, name, and version of each dependency.** No source code and no secrets are ever transmitted. Need fully offline operation? Decline the network step and the skill drops to a manifest/version inventory and clearly says so, rather than pretending it checked.
 - **Live secret verification is opt-in.** The `env-secrets-manager` skill detects likely secrets locally using public patterns and entropy heuristics. By default it does **not** confirm a secret against its provider, because doing so would require transmitting the secret's value. If that live verification is ever turned on, it must be explicit and opt-in, and the report will state that a secret value was sent to its provider.
-
-Vera is the security gate from the author's own agent setup, published standalone.
 
 In short: your code stays on your machine; the only thing that ever leaves is a package name and version, and only when you run a dependency audit.
 

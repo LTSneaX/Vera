@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.2.0]
+## [0.2.0] - 2026-12-05
 
 ### Added
 - New skill `agent-security-review`: static review of AI-agent systems (prompt-injection
@@ -29,15 +29,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   untrusted data.
 - Agent `tools` now includes `Skill`.
 - Documentation links point to https://code.claude.com/docs.
-- `.gitignore` covers `.env*`, `*.pem` and `*.key`.
+- `.gitignore` covers `.env*`, `*.pem` and `*.key`, and keeps `.env.example` and
+  `.env.sample` trackable.
 
-## [0.1.1]
+### Security
+- Skills no longer pre-approve bare `Bash`. `audit` and `dependency-auditor` drop it from
+  `allowed-tools`; `env-secrets-manager` and `agent-security-review` pre-approve only
+  `Bash(git log *)` and `Bash(git show *)`. Other shell commands ask first.
+- Version information is read from manifests, lockfiles or git; the reviewed artifact is
+  never executed to get a version.
+- `docker inspect` is used only with `--format` and specific fields; `Config.Env` is
+  never dumped.
+- SSRF (CWE-918) is now filed under A01:2025 Broken Access Control; A10:2025 is
+  Mishandling of Exceptional Conditions.
+
+## [0.1.1] - 2026-07-18
 
 ### Changed
 - `dependency-auditor` resolves exact-pinned transitive dependencies from registry
   metadata even without a lockfile, and triages findings by code-path reachability.
 
-## [0.1.0]
+## [0.1.0] - 2026-07-18
 
 ### Added
 - Initial release: the `vera` read-only security review agent and four skills
